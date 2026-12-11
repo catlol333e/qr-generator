@@ -1,0 +1,154 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+
+    /* статичный красивый градиент (не двигается, не грузит GPU) */
+    background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+}
+
+/* декоративные пятна (статичные, без анимации и без блюра) */
+body::before,
+body::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+    opacity: 0.4;
+}
+
+body::before {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #ff9a9e 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #a18cd1 0%, transparent 70%);
+    bottom: -150px;
+    right: -100px;
+}
+
+/* анимация появления карточки (оставляем, она одноразовая и легкая) */
+.animate-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUpFade 0.6s ease-out forwards;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes slideUpFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Основная карточка */
+main {
+    background: #ffffff; /* сделал полностью белой, чтобы точно не грузить */
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+h1 { font-size: 1.5rem; letter-spacing: -0.5px; }
+
+#lang {
+padding: 6px 10px;
+border-radius: 8px;
+border: 1px solid #ddd;
+background: #f9f9f9;
+font-size: 0.9rem;
+cursor: pointer;
+outline: none;
+}
+
+#lang:hover { background: #eee; }
+
+p { color: #555; margin-bottom: 24px; font-size: 0.95rem; }
+
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+input {
+    flex: 1;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: #f9f9f9;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #8ec5fc;
+    background: #fff;
+}
+
+button {
+    padding: 14px 24px;
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+button:hover { background: #444; }
+
+#qr-result {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 16px;
+margin-top: 24px;
+padding-top: 24px;
+border-top: 1px solid #eee;
+}
+
+#qrcode {
+padding: 16px;
+background: #fff;
+border-radius: 16px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.hidden { display: none; }
+
+#download-btn {
+background: #007bff;
+width: 100%;
+}
+#download-btn:hover { background: #0056b3; }

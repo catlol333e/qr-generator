@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">QR Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="animate-in">
+        <div class="topbar">
+            <h1 data-i18n="title">Генератор QR-кодов</h1>
+            <select id="lang">
+                <option value="ru">RU</option>
+                <option value="en">EN</option>
+                <option value="es">ES</option>
+            </select>
+        </div>
+
+        <p data-i18n="subtitle">Введите текст или ссылку, чтобы получить QR-код.</p>
+
+        <div class="input-group">
+            <input type="text" id="qr-input" data-i18n-placeholder="placeholder" placeholder="https://example.com или любой текст...">
+            <button id="generate-btn" data-i18n="generate">Сгенерировать</button>
+        </div>
+
+        <div id="qr-result" class="hidden">
+            <div id="qrcode"></div>
+            <button id="download-btn" data-i18n="download">Скачать PNG</button>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
